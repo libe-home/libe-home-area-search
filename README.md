@@ -54,6 +54,10 @@ data/*.json を自動コミット
 
 スプレッドシートを編集すると、最大30分以内にサイトへ反映されます。即時反映が必要なら GitHub Actions の `Sync spreadsheet data` を手動実行できます。
 
+公開リポジトリでは、60日間変更がないと GitHub が定期実行を自動停止します。これを防ぐため、最終コミットから30日たつと空コミットを自動で積みます（`sync-data.yml` の `Keep schedule active`）。
+
+反映されないときは、Actions の `Sync spreadsheet data` が無効になっていないかを確認し、無効なら `Enable workflow` を押してから手動実行してください。
+
 ## ローカルでの開発
 
 ```bash

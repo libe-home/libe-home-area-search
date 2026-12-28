@@ -53,3 +53,19 @@ jobs:
           done
           echo "Push failed after 3 attempts"
           exit 1
+
+      # 公開リポジトリは60日間変更がないと schedule が自動停止される。
+      # スプシの変更が長く無い期間も止まらないよう、最終コミットから30日で空コミットを積む。
+      - name: Keep schedule active
+        if: ${{ !cancelled() }}
+        run: |
+          last_commit=$(git log -1 --format=%ct)
+          days=$(( ($(date +%s) - last_commit) / 86400 ))
+          if (( days < 30 )); then
+            echo "Last commit was ${days} days ago. Skipping."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: keep scheduled sync active"
+          git push
